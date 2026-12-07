@@ -573,13 +573,11 @@ st.markdown(
       text-overflow: clip !important;
       overflow-wrap: normal !important;
     }
-    .st-key-desktop-header-generate-caption,
-    .st-key-mobile-style-navigation [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:last-child .stButton {
+    .st-key-desktop-header-generate-caption {
       display: flex;
       justify-content: flex-end;
     }
-    .st-key-desktop-header-generate-caption,
-    .st-key-mobile-style-navigation [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:last-child .stButton {
+    .st-key-desktop-header-generate-caption {
       width: 100% !important;
     }
     .st-key-desktop-header-generate-caption { margin-top: 10px; }
@@ -592,17 +590,12 @@ st.markdown(
       width: max-content !important;
       margin-left: auto !important;
     }
-    .st-key-mobile-style-navigation [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:last-child [data-testid="stElementContainer"] {
-      width: 100% !important;
-    }
-    .st-key-desktop-header-generate-caption button,
-    .st-key-mobile-style-navigation [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:last-child .stButton > button {
+    .st-key-desktop-header-generate-caption button {
       width: max-content !important;
       gap: 8px;
       font-size: 18px;
     }
-    .st-key-desktop-header-generate-caption button::before,
-    .st-key-mobile-style-navigation [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:last-child .stButton > button::before {
+    .st-key-desktop-header-generate-caption button::before {
       content: "";
       display: block;
       flex: 0 0 20px;
@@ -613,8 +606,7 @@ st.markdown(
       -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23000'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='m12%203%201.9%205.8L20%2011l-6.1%202.2L12%2019l-1.9-5.8L4%2011l6.1-2.2L12%203Z'/%3E%3Cpath%20d='M5%203v4M3%205h4M19%2014v4M17%2016h4'/%3E%3C/svg%3E") center / contain no-repeat;
       mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23000'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='m12%203%201.9%205.8L20%2011l-6.1%202.2L12%2019l-1.9-5.8L4%2011l6.1-2.2L12%203Z'/%3E%3Cpath%20d='M5%203v4M3%205h4M19%2014v4M17%2016h4'/%3E%3C/svg%3E") center / contain no-repeat;
     }
-    .st-key-desktop-header-generate-caption button > div,
-    .st-key-mobile-style-navigation [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:last-child .stButton > button > div {
+    .st-key-desktop-header-generate-caption button > div {
       width: auto !important;
       flex: 0 0 auto !important;
       transform: none !important;
@@ -679,24 +671,41 @@ st.markdown(
       line-height: 1.8;
     }
     @media (max-width: 700px) {
-      .block-container { min-height: 100dvh; padding: .75rem 12px calc(.75rem + env(safe-area-inset-bottom)); }
-      .intro-copy { margin-bottom: 15px; font-size: 13px; }
+      html,
+      body,
+      [data-testid="stAppViewContainer"] { height: 100dvh; overflow: hidden; }
+      section.main {
+        height: calc(100dvh - 3.5rem);
+        min-height: 0;
+        overflow: hidden;
+      }
+      .block-container {
+        box-sizing: border-box;
+        height: 100%;
+        min-height: 0;
+        max-height: 100%;
+        overflow-y: hidden;
+        padding: .5rem 12px calc(.5rem + env(safe-area-inset-bottom));
+      }
+      .brand-row { display: none; }
+      .flow-steps { margin-bottom: 8px; }
+      .intro-copy { margin-bottom: 8px; font-size: 13px; line-height: 1.35; }
       [data-testid="stVerticalBlockBorderWrapper"] > div,
       [data-testid="stVerticalBlock"].st-key-caption-input-panel,
       [data-testid="stVerticalBlock"].st-key-caption-settings-panel,
       [data-testid="stVerticalBlock"].st-key-caption-result-panel { padding: 13px 12px 11px; }
       [data-testid="stVerticalBlock"].st-key-caption-result-panel { padding-bottom: 22px !important; }
       textarea {
-        height: 220px !important;
-        min-height: 220px !important;
-        max-height: 220px !important;
+        height: clamp(120px, calc(100dvh - 540px), 220px) !important;
+        min-height: clamp(120px, calc(100dvh - 540px), 220px) !important;
+        max-height: clamp(120px, calc(100dvh - 540px), 220px) !important;
         font-size: 16px !important;
       }
       .st-key-caption-result-panel textarea,
       .st-key-caption-result-panel textarea:focus {
-        height: 260px !important;
-        min-height: 260px !important;
-        max-height: 260px !important;
+        height: clamp(120px, calc(100dvh - 500px), 240px) !important;
+        min-height: clamp(120px, calc(100dvh - 500px), 240px) !important;
+        max-height: clamp(120px, calc(100dvh - 500px), 240px) !important;
       }
       .flow-step { min-height: 32px; font-size: 11px; }
       .st-key-length-choice-group .stButton > button,
@@ -714,16 +723,52 @@ st.markdown(
         min-width: 100% !important;
         flex: 1 1 100% !important;
       }
-      .st-key-mobile-length-navigation [data-testid="stHorizontalBlock"],
-      .st-key-mobile-style-navigation [data-testid="stHorizontalBlock"] {
+      .st-key-mobile-input-navigation [data-testid="stHorizontalBlock"],
+      .st-key-mobile-settings-navigation [data-testid="stHorizontalBlock"],
+      .st-key-mobile-result-actions [data-testid="stHorizontalBlock"] {
         flex-direction: row !important;
         gap: 12px !important;
       }
-      .st-key-mobile-length-navigation [data-testid="stHorizontalBlock"] > [data-testid="stColumn"],
-      .st-key-mobile-style-navigation [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+      .st-key-mobile-input-navigation [data-testid="stHorizontalBlock"] > [data-testid="stColumn"],
+      .st-key-mobile-settings-navigation [data-testid="stHorizontalBlock"] > [data-testid="stColumn"],
+      .st-key-mobile-result-actions [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
         width: auto !important;
         min-width: 0 !important;
         flex: 1 1 0 !important;
+      }
+      .st-key-mobile-input-navigation .stButton,
+      .st-key-mobile-settings-navigation .stButton,
+      .st-key-mobile-result-actions .stButton,
+      .st-key-mobile-input-navigation [data-testid="stElementContainer"],
+      .st-key-mobile-settings-navigation [data-testid="stElementContainer"],
+      .st-key-mobile-result-actions [data-testid="stElementContainer"] {
+        width: 100% !important;
+      }
+      .st-key-mobile-input-navigation .stButton > button,
+      .st-key-mobile-settings-navigation .stButton > button,
+      .st-key-mobile-result-actions .stButton > button {
+        width: 100% !important;
+        height: 44px !important;
+        min-height: 44px !important;
+        padding: 4px 8px !important;
+        gap: 6px !important;
+        font-size: 14px !important;
+      }
+      .st-key-mobile-settings-navigation [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:last-child .stButton > button::before {
+        content: "";
+        display: block;
+        flex: 0 0 20px;
+        width: 20px;
+        height: 20px;
+        background-color: currentColor;
+        transform: translateY(2px);
+        -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23000'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='m12%203%201.9%205.8L20%2011l-6.1%202.2L12%2019l-1.9-5.8L4%2011l6.1-2.2L12%203Z'/%3E%3Cpath%20d='M5%203v4M3%205h4M19%2014v4M17%2016h4'/%3E%3C/svg%3E") center / contain no-repeat;
+        mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23000'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='m12%203%201.9%205.8L20%2011l-6.1%202.2L12%2019l-1.9-5.8L4%2011l6.1-2.2L12%203Z'/%3E%3Cpath%20d='M5%203v4M3%205h4M19%2014v4M17%2016h4'/%3E%3C/svg%3E") center / contain no-repeat;
+      }
+      .st-key-mobile-settings-navigation [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:last-child .stButton > button > div {
+        width: auto !important;
+        flex: 0 0 auto !important;
+        transform: none !important;
       }
       .st-key-length-choice-group [data-testid="stHorizontalBlock"],
       .st-key-tone-choice-group [data-testid="stHorizontalBlock"] {
@@ -897,9 +942,9 @@ def make_caption(text, length, style):
     }
 
 
-def show_result(result):
+def show_result(result, include_copy=True):
     if not result:
-        return
+        return ""
     with st.container(key="caption-result-area"):
         st.markdown('<div class="result-label">캡션 생성 결과</div>', unsafe_allow_html=True)
         with st.container(border=True, key="caption-result-panel"):
@@ -912,11 +957,14 @@ def show_result(result):
                 label_visibility="collapsed",
             )
             result["text"] = edited_text
-        copy_result_button(edited_text)
+        if include_copy:
+            copy_result_button(edited_text)
+        return edited_text
 
 
-def copy_result_button(text):
+def copy_result_button(text, full_width=False):
     caption_json = json.dumps(text, ensure_ascii=False).replace("<", r"\u003c").replace(">", r"\u003e")
+    copy_row_class = "copy-row full-width" if full_width else "copy-row"
     copy_component = """
     <style>
       @import url('https://cdn.rawgit.com/moonspam/NanumSquare/master/nanumsquare.css');
@@ -932,10 +980,12 @@ def copy_result_button(text):
       }
       button:hover { border-color: #B9DAFF; background: #EEF6FF; color: #145A8D; }
       button:focus-visible { outline: 3px solid #B9DAFF; outline-offset: 3px; }
+      .copy-row.full-width button { width: 100%; height: 44px; min-height: 44px; padding: 4px 8px; font-size: 14px; }
+      .copy-row.full-width .status { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
       svg { display: block; width: 18px; height: 18px; flex: 0 0 18px; }
       .status { align-self: center; margin-left: 8px; color: #145A8D; font-size: 13px; }
     </style>
-    <div class="copy-row">
+    <div class="__COPY_ROW_CLASS__">
       <button id="copy-caption" type="button" aria-label="캡션 복사">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="8" y="7" width="12" height="14" rx="2"></rect>
@@ -978,11 +1028,13 @@ def copy_result_button(text):
         }
       });
     </script>
-    """.replace("__CAPTION_JSON__", caption_json)
+    """.replace("__CAPTION_JSON__", caption_json).replace("__COPY_ROW_CLASS__", copy_row_class)
     st.components.v1.html(copy_component, height=48, scrolling=False)
 
 
 def center_result_in_view():
+    if mobile_client:
+        return
     st.components.v1.html(
         """
         <script>
@@ -1000,8 +1052,10 @@ def center_result_in_view():
 st.markdown('<div class="brand-row">Caption Maker</div>', unsafe_allow_html=True)
 
 if mobile_client:
-    step_order = ["input", "length", "style", "result"]
-    step_names = ["내용 입력", "분량 선택", "문체 선택", "결과 확인"]
+    step_order = ["input", "settings", "result"]
+    step_names = ["내용 입력", "분량과 문체", "결과 확인"]
+    if st.session_state.flow_step in ("length", "style"):
+        st.session_state.flow_step = "settings"
     if st.session_state.flow_step not in step_order:
         st.session_state.flow_step = "input"
     active_index = step_order.index(st.session_state.flow_step)
@@ -1019,46 +1073,35 @@ if mobile_client:
         with st.container(border=True, key="caption-input-panel"):
             st.markdown('<div class="panel-heading">원문</div>', unsafe_allow_html=True)
             text = input_widget()
-            st.caption("이미지 문구를 직접 입력하거나 복사해 붙여 넣기, 링크도 입력 가능")
-        if st.button("분량 선택 →", type="primary"):
-            if text.strip():
-                st.session_state.post_content = text
-                st.session_state.flow_step = "length"
-                st.rerun()
-            else:
-                st.info("게시글 내용 입력 필요")
+        with st.container(key="mobile-input-navigation"):
+            empty_column, next_column = st.columns(2)
+            with empty_column:
+                st.empty()
+            with next_column:
+                if st.button("다음 →", type="primary", use_container_width=True):
+                    if text.strip():
+                        st.session_state.post_content = text
+                        st.session_state.flow_step = "settings"
+                        st.rerun()
+                    else:
+                        st.info("게시글 내용 입력 필요")
 
-    elif st.session_state.flow_step == "length":
-        st.title("분량 선택")
-        st.markdown('<p class="intro-copy">원하는 분량 선택</p>', unsafe_allow_html=True)
+    elif st.session_state.flow_step == "settings":
+        st.title("분량과 문체")
+        st.markdown('<p class="intro-copy">원하는 분량과 표현 방식을 선택</p>', unsafe_allow_html=True)
         with st.container(border=True, key="caption-settings-panel"):
             length = length_widget()
-        with st.container(key="mobile-length-navigation"):
-            back_column, next_column = st.columns(2)
-            with back_column:
-                if st.button("← 내용 수정"):
-                    st.session_state.flow_step = "input"
-                    st.rerun()
-            with next_column:
-                if st.button("문체 선택 →", type="primary"):
-                    st.session_state.flow_step = "style"
-                    st.rerun()
-
-    elif st.session_state.flow_step == "style":
-        st.title("문체 선택")
-        st.markdown('<p class="intro-copy">원하는 표현 방식 선택</p>', unsafe_allow_html=True)
-        with st.container(border=True, key="caption-settings-panel"):
             style = tone_widget()
         if not os.getenv("UPSTAGE_API_KEY"):
             st.warning("API 키 없음: " + KEY_HELP)
-        with st.container(key="mobile-style-navigation"):
+        with st.container(key="mobile-settings-navigation"):
             back_column, create_column = st.columns(2)
             with back_column:
-                if st.button("← 길이 수정"):
-                    st.session_state.flow_step = "length"
+                if st.button("← 이전", use_container_width=True):
+                    st.session_state.flow_step = "input"
                     st.rerun()
             with create_column:
-                if st.button("캡션 만들기", type="primary"):
+                if st.button("캡션 만들기", type="primary", use_container_width=True):
                     length = length_choices[st.session_state.chosen_length]
                     generated_result = make_caption(st.session_state.post_content, length, style)
                     st.session_state.caption_result = generated_result
@@ -1069,25 +1112,21 @@ if mobile_client:
                         st.rerun()
 
     else:
-        show_result(st.session_state.caption_result)
+        edited_text = show_result(st.session_state.caption_result, include_copy=False)
         if st.session_state.pop("center_result_after_generation", False):
             center_result_in_view()
-        if st.button("← 문체 수정"):
-            st.session_state.flow_step = "style"
-            st.rerun()
+        with st.container(key="mobile-result-actions"):
+            back_column, copy_column = st.columns(2)
+            with back_column:
+                if st.button("이전으로", use_container_width=True):
+                    st.session_state.flow_step = "settings"
+                    st.rerun()
+            with copy_column:
+                copy_result_button(edited_text, full_width=True)
 
 else:
-    header_copy_column, header_action_column = st.columns([1.08, 0.92], gap="large")
-    with header_copy_column:
-        st.title("캡션 자동 생성기")
-        st.markdown('<p class="intro-copy">게시글 내용과 원하는 스타일을 설정해 맞춤형 캡션 생성</p>', unsafe_allow_html=True)
-    with header_action_column:
-        with st.container(key="desktop-header-action"):
-            generate_desktop = st.button(
-                "캡션 만들기",
-                type="primary",
-                key="desktop-header-generate-caption",
-            )
+    st.title("캡션 자동 생성기")
+    st.markdown('<p class="intro-copy">게시글 내용과 원하는 스타일을 설정해 맞춤형 캡션 생성</p>', unsafe_allow_html=True)
 
     input_column, settings_column = st.columns([1.08, 0.92], gap="large")
     with input_column:
@@ -1101,6 +1140,12 @@ else:
             style = tone_widget()
             if not os.getenv("UPSTAGE_API_KEY"):
                 st.warning("API 키 없음: " + KEY_HELP)
+        with st.container(key="desktop-header-action"):
+            generate_desktop = st.button(
+                "캡션 만들기",
+                type="primary",
+                key="desktop-header-generate-caption",
+            )
     if generate_desktop:
         if not text.strip():
             st.info("게시글 내용 입력 필요")
