@@ -33,8 +33,12 @@ def split_sentences(text):
     return sentences
 
 
-def split_one_sentence(sentence):
+def split_one_sentence(sentence, max_words):
     words = sentence.split()
+    if len(words) > max_words:
+        shortened = " ".join(words[:max_words])
+        shortened = re.sub(r"[,，:：;；—–.!?。！？…\"'”’」』】)]+$", "", shortened)
+        return shortened + "…"
     if len(words) < 10:
         return sentence
 
@@ -52,7 +56,7 @@ def split_one_sentence(sentence):
     return sentence
 
 
-def format_caption(answer, length):
+def format_caption(answer, length, source_word_count):
     # 모델이 줄바꿈을 생략해도 문장 수와 선택한 길이에 따라 화면 출력을 구성합니다.
     text = answer.strip()
     hashtags = ""
@@ -66,7 +70,7 @@ def format_caption(answer, length):
         return answer
 
     if length == "한 문장형":
-        body = split_one_sentence(sentences[0])
+        body = split_one_sentence(sentences[0], min(15, source_word_count))
     elif length == "간결형":
         if len(sentences) >= 3:
             body = sentences[0] + "\n\n" + " ".join(sentences[1:])
@@ -110,7 +114,7 @@ KEY_HELP = "로컬: .env 설정, 배포: Streamlit Secrets 확인"
 # 바꿀 자리: 기능 함수 두 자리. 기능 1 은 캡션 생성입니다. 기능 2 는 같은 모양으로 이 아래에 만듭니다
 def feature_1(text, length, style):
     length_rules = {
-        "한 문장형": "캡션 본문을 정확히 한 문장, 공백으로 나뉜 10~15어절로 작성한다. 15어절을 넘기지 말고, 길이를 채우려고 불필요한 수식어나 말을 덧붙이지 않는다. 한 문단을 유지하고, 쉼표 같은 자연스러운 멈춤 지점에서 줄바꿈이 읽기 편할 때만 한 번 바꾼다. 적절한 지점이 없으면 줄을 바꾸지 않는다. 빈 줄은 넣지 않는다.",
+        "한 문장형": "캡션 본문을 한 문장으로 작성한다. 최대 15어절이며 입력 원문의 어절 수를 넘기지 않는다. 원문이 10어절보다 짧으면 원문 어절 수 이하로 작성하고, 최소 어절 수를 채우려고 불필요한 표현을 덧붙이지 않는다. 한 문단을 유지하고, 쉼표 같은 자연스러운 멈춤 지점에서 줄바꿈이 읽기 편할 때만 한 번 바꾼다. 적절한 지점이 없으면 줄을 바꾸지 않는다. 빈 줄은 넣지 않는다.",
         "간결형": "캡션 본문을 2~3문장으로 작성한다. 1~2개의 짧은 문단으로 묶고, 생각이나 주제가 바뀌어 읽기 쉬워지는 곳에서만 문단 사이에 빈 줄을 둔다. 문장마다 줄을 바꾸지 않는다.",
         "상세형": "캡션 본문을 7~10문장으로 작성한다. 의미가 이어지는 2~3문장씩 문단을 나누고 문단 사이에 빈 줄을 둔다. 소제목, 목록, 이모지는 도움이 될 때만 선택적으로 쓴다.",
     }
@@ -823,7 +827,7 @@ def make_caption(text, length, style):
     if not answer:
         return None
 
-    formatted_answer = format_caption(answer, length)
+    formatted_answer = format_caption(answer, length, len(text.split()))
     if answer.strip() != "캡션을 만들 게시글 텍스트를 입력해 주세요.":
         formatted_answer = re.sub(r"\[[^\]]*\]\(https?://[^)\s]+\)", "", formatted_answer)
         formatted_answer = URL_TOKEN.sub("", formatted_answer)
