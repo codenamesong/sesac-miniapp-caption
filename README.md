@@ -219,3 +219,9 @@ Codex 가 파일을 바꿀 때마다 아래 표에 한 줄씩 더합니다(AGENT
 | 2026-12-08 | 2장 분량·문체 선택 화면 교체 | `presentation/index.html`, `presentation/assets/step-02-style.png` | 제공된 분량·문체 선택과 캡션 만들기 화면을 2장에 크게 배치 |
 | 2026-12-08 | AI 코드 리뷰 지적과 수정 내용을 발표 자료에 병기 | `presentation/index.html` | Solar 응답 검증 및 링크 제목 대체 표시의 지적과 실제 수정 내용을 4장 오른쪽에 짝지어 표시 |
 | 2026-12-08 | 링크 제목 리뷰 설명 명확화 | `presentation/index.html` | 제목이 없을 때 주소가 제목으로 보이던 문제와 일반 제목으로 대체하는 수정을 구체적으로 표현 |
+| 2026-12-08 | 2장 이미지 크기와 링크 제목 예시 조정 | `presentation/index.html` | 2장 앱 캡처를 기존 대비 80%로 줄이고, example.com 제목 대체 규칙에 입력과 출력 예시 추가 |
+| 2026-12-08 | 1장 이미지 바깥 여백 제거 | `presentation/index.html` | 이미지 영역 너비를 이미지 자체에 맞춰 감싸도록 조정 |
+| 2026-12-08 | 4장 결과 안내 캡처와 AI 리뷰 사례 구체화 | `presentation/index.html`, `presentation/assets/step-04-empty-guidance.png` | 제공된 결과 화면으로 교체하고, Solar 응답 누락의 예시와 기존 문제, 수정 흐름을 구체적으로 설명 |
+| 2026-12-08 | 1장 문제 정의 문구 명료화 | `presentation/index.html` | 콘텐츠 제작 후 캡션 작성 부담과 플랫폼별 재작성 문제를 바로 이해할 수 있게 표현 수정 |
+| 2026-12-08 | 4장 입력과 생성 안내 화면 나란히 배치 | `presentation/index.html`, `presentation/assets/step-04-offtopic-input.png`, `presentation/assets/step-04-offtopic-result.png` | 주제와 다른 입력 화면과 안내 결과 화면을 한 줄 두 열로 배치 |
+| 2026-12-08 | 제목 없는 링크 표시와 1장 목업 복원 | `app.py`, `requirements.md`, `test_app.py`, `presentation/index.html` | 제목을 알 수 없는 URL은 제목 없이 표시하고, 제목이 확인되는 링크만 제목 줄을 붙이며 1장 이미지는 HTML 캡션 목업으로 대체 |

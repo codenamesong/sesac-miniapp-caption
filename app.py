@@ -258,7 +258,7 @@ def extract_link_title(text, url_start):
         "www.kyobobook.co.kr": "교보문고 페이지",
         "kyobobook.co.kr": "교보문고 페이지",
     }
-    return site_names.get(hostname, "웹페이지")
+    return site_names.get(hostname, "")
 
 
 def extract_post_links(text):
@@ -278,8 +278,11 @@ def extract_post_links(text):
         seen_urls.add(url)
 
         title = extract_link_title(text, match.start())
-        titles.append(title)
-        links.append(f"{title}\n👉 {url}")
+        if title:
+            titles.append(title)
+            links.append(f"{title}\n👉 {url}")
+        else:
+            links.append(f"👉 {url}")
     return links, titles
 
 
