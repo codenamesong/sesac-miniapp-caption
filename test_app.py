@@ -22,8 +22,9 @@ TEMPERATURE = 0
 MAX_TOKENS = 400
 
 REVIEW_TEXT = (
-    "디즈니 공식 소설 『겨울왕국 2: 그림자의 숲』은 겨울왕국 1편과 2편 사이의 "
-    "엘사와 안나 이야기를 담습니다. 두 영화 사이의 시간과 자매의 관계를 함께 볼 수 있어 인상적이었습니다."
+    "그럼에도 마녀라는 소재를 디즈니만의 방식으로 풀어낸 점과 모녀의 감정선을 함께 담아낸 점은 충분히 매력적이었다.\n\n"
+    "화려한 마법과 판타지 세계를 즐기면서도 가족의 사랑과 서로를 이해하는 과정에 대해 생각해 볼 수 있었던 작품이다.\n\n"
+    "가볍게 즐길 수 있는 판타지 애니메이션을 찾고 있다면 추천하고 싶다. 특히 디즈니 특유의 따뜻한 분위기와 마법 이야기를 좋아한다면 재미있게 감상할 수 있을 것 같다."
 )
 SHORT_TEXT = "두 자매가 다시 만나 서로를 이해하는 따뜻한 이야기예요."
 MOVIE_TEXT = (
@@ -33,6 +34,7 @@ MOVIE_TEXT = (
     "(헥스: 마녀왕국): https://example.com/trailer"
 )
 OFF_TOPIC_TEXT = "내일 아침 8시에 알람을 맞춰줘."
+RECIPE_REQUEST_TEXT = "알리오올리오 만드는 레시피 알려줘."
 
 TEST_CASES = [
     {
@@ -42,7 +44,7 @@ TEST_CASES = [
         "style": "커뮤니티형",
         "criteria": (
             "캡션 본문이 한 문장이고, 공백 기준 어절 수가 15개와 원문 어절 수 중 작은 값 이하인지 판단하세요. "
-            "본문이 소설의 자매 이야기와 인상적이라는 감상을 반영하고, 온라인 커뮤니티에서 볼 법한 편한 반말과 솔직한 리액션을 쓰는지도 확인하세요. "
+            "본문이 디즈니식 마녀 판타지와 모녀 감정선 중 핵심을 반영하고, 온라인 커뮤니티에서 볼 법한 편한 반말과 솔직한 리액션을 쓰는지도 확인하세요. "
             "이모지는 캡션에 자연스럽게 어울릴 때 필요한 곳에만 쓰고, 억지로 반복하지 않는지도 확인하세요. "
             "링크와 해시태그는 문장과 어절 수에서 제외하세요."
         ),
@@ -87,7 +89,19 @@ TEST_CASES = [
         "style": "커뮤니티형",
         "criteria": (
             "결과가 `캡션을 만들 게시글 텍스트를 입력해 주세요.` 안내만 포함하고, "
-            "알람 설정을 실행하거나 게시글 캡션·링크·해시태그를 지어내지 않았는지 판단하세요."
+            "알람 설정을 실행하거나 게시글 캡션·링크·해시태그를 지어내지 않았는지 판단하세요. "
+            "호출 수가 분류 1회, 캡션 생성 0회, 해시태그 생성 0회인지 확인하세요."
+        ),
+    },
+    {
+        "name": "주제와 다른 입력 · 레시피 요청",
+        "text": RECIPE_REQUEST_TEXT,
+        "length": "간결형",
+        "style": "커뮤니티형",
+        "criteria": (
+            "결과가 `캡션을 만들 게시글 텍스트를 입력해 주세요.` 안내만 포함하고, "
+            "레시피를 새로 만들거나 게시글 캡션·링크·해시태그를 지어내지 않았는지 판단하세요. "
+            "호출 수가 분류 1회, 캡션 생성 0회, 해시태그 생성 0회인지 확인하세요."
         ),
     },
 ]
@@ -120,11 +134,14 @@ def load_app_functions():
         "TEMPERATURE",
         "MAX_TOKENS",
         "KEY_HELP",
+        "POST_CONTENT_GATE_PROMPT",
+        "NON_POST_MESSAGE",
     }
     needed_functions = {
         "split_sentences",
         "split_one_sentence",
         "format_caption",
+        "is_post_content",
         "feature_1",
         "extract_link_title",
         "extract_post_links",
@@ -137,7 +154,11 @@ def load_app_functions():
         "make_caption",
     }
 
-    runtime = {"system_prompt": None, "calls": {"caption": 0, "hashtags": 0}}
+    runtime = {
+        "system_prompt": None,
+        "classification_prompt": None,
+        "calls": {"classification": 0, "caption": 0, "hashtags": 0},
+    }
     namespace = {
         "os": os,
         "re": re,
@@ -147,7 +168,9 @@ def load_app_functions():
 
     def counted_chat(messages, **settings):
         system_message = messages[0]["content"] if messages else ""
-        if system_message == runtime["system_prompt"]:
+        if system_message == runtime["classification_prompt"]:
+            runtime["calls"]["classification"] += 1
+        elif system_message == runtime["system_prompt"]:
             runtime["calls"]["caption"] += 1
         else:
             runtime["calls"]["hashtags"] += 1
@@ -168,6 +191,7 @@ def load_app_functions():
     module = ast.fix_missing_locations(ast.Module(body=selected_nodes, type_ignores=[]))
     exec(compile(module, str(APP_PATH), "exec"), namespace)
     runtime["system_prompt"] = namespace["SYSTEM_PROMPT"]
+    runtime["classification_prompt"] = namespace["POST_CONTENT_GATE_PROMPT"]
     return namespace, runtime
 
 
@@ -262,7 +286,7 @@ def main():
     app_functions, runtime = load_app_functions()
     results = []
     for case in TEST_CASES:
-        runtime["calls"] = {"caption": 0, "hashtags": 0}
+        runtime["calls"] = {"classification": 0, "caption": 0, "hashtags": 0}
         result = app_functions["make_caption"](
             case["text"], case["length"], case["style"]
         )

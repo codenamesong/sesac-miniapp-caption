@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1873cc">
+  <title>캡션 자동 생성기 발표</title>
+  <style>
+    @font-face{font-family:PyeojinGothic;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2504-1@1.0/PyeojinGothic-Light.woff2') format('woff2');font-weight:300;font-display:swap}
+    @font-face{font-family:PyeojinGothic;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2504-1@1.0/PyeojinGothic-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+    @font-face{font-family:PyeojinGothic;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2504-1@1.0/PyeojinGothic-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+    :root{--blue:#2587ed;--blue-hi:#4aa3ff;--blue-sh:#1873cc;--blue-dk:#145a8d;--blue-ring:#b9daff;--blue-soft:#eef6ff;--ink:#25364a;--muted:#73839a;--line:#dfe7ef;--paper:#fff;--canvas:#f4f8fc;--r:22px;--shadow:0 5px 0 #dfe7ef}
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--canvas);color:var(--ink);font-family:PyeojinGothic,system-ui,sans-serif;font-size:18px;word-break:keep-all;overflow-wrap:break-word}
+    button{font:inherit;color:inherit}.deck{height:100dvh;display:grid;grid-template-rows:1fr 70px;min-height:0}.slides{position:relative;min-height:0}.slide{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3.5vw;padding:clamp(26px,5vw,82px) clamp(26px,7vw,116px);overflow:hidden;opacity:0;visibility:hidden;transform:translateX(28px) scale(.992);transition:opacity .28s ease,transform .38s cubic-bezier(.2,.8,.2,1),visibility .28s;isolation:isolate}.slide.active{opacity:1;visibility:visible;transform:none;z-index:1}.slide:before{content:"";position:absolute;width:54vw;height:54vw;max-width:760px;max-height:760px;border-radius:50%;background:radial-gradient(circle,#e7f2ff 0%,#f5f9fe 65%,transparent 66%);right:-18vw;top:-27vw;z-index:-1}.slide:after{content:"";position:absolute;width:34vw;height:34vw;border:1px solid #deebf8;border-radius:50%;right:-7vw;top:-16vw;z-index:-1}
+    .copy{max-width:660px;position:relative;z-index:1}.eyebrow{display:flex;align-items:center;gap:10px;font-size:16px;letter-spacing:.06em;color:var(--blue-dk);font-weight:700;text-transform:uppercase}.eyebrow:before{content:"";width:30px;height:3px;background:var(--blue);border-radius:4px}.kicker{display:inline-flex;padding:7px 13px;margin:22px 0 18px;background:var(--blue-soft);color:var(--blue-dk);border:1px solid var(--blue-ring);border-radius:999px;font-size:15px;font-weight:700}.copy h1,.copy h2{margin:0 0 20px;font-size:clamp(38px,calc(5.1vw + 2px),74px);line-height:1.12;letter-spacing:-.045em;word-break:keep-all}.copy h1.app-name{font-size:clamp(36px,4.8vw,62px);line-height:1.1;white-space:nowrap;letter-spacing:-.05em}.copy h2{font-size:clamp(31px,4vw,56px)}.lead{max-width:560px;color:#53667d;font-size:clamp(18px,calc(1.5vw + 2px),22px);line-height:1.75;font-weight:300}.lead strong{color:var(--blue-dk);font-weight:700}.visual{position:relative;min-width:0;transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px));transition:transform .18s ease-out;will-change:transform}.panel{background:rgba(255,255,255,.93);border:2px solid var(--line);border-radius:var(--r);box-shadow:0 5px 0 #dfe7ef;padding:clamp(19px,2.5vw,34px);position:relative}.panel:hover,.floating:hover{border-color:var(--blue-ring);box-shadow:0 5px 0 var(--blue-ring),0 18px 42px #226fb41a}.browserbar{display:flex;align-items:center;gap:7px;padding-bottom:19px;border-bottom:1px solid #eaf0f6}.browserbar i{width:8px;height:8px;border-radius:50%;background:#d9e3ee}.browserbar span{margin-left:auto;color:#99a7b6;font-size:13px}.field-label{font-size:14px;font-weight:700;color:#687b91;margin-bottom:8px}.mock-input{border:2px solid #e1e8f0;border-radius:15px;background:#f9fbfd;padding:15px 16px;color:#53667d;line-height:1.7;font-size:15px}.mock-options{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0 16px}.pill{font-size:13px;font-weight:700;background:#f6f8fa;border:1.5px solid #e1e7ee;border-radius:999px;padding:8px 12px}.pill.on{background:var(--blue-soft);border-color:var(--blue);color:var(--blue-dk);box-shadow:0 2px 0 var(--blue-ring)}.cta{background:var(--blue);color:white;font-size:15px;font-weight:700;text-align:center;border-radius:999px;padding:13px 18px;box-shadow:0 4px 0 var(--blue-sh);transition:transform .08s,box-shadow .08s,background .15s}.cta:hover{background:var(--blue-hi);transform:translateY(-2px)}.caption{margin-top:16px;padding:15px;border:2px solid var(--blue-ring);background:#f6faff;border-radius:15px;font-size:14px;line-height:1.65}.caption strong{color:var(--blue-dk)}
+    .badge{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;background:#f2f7fc;color:var(--blue-dk);font-size:13px;font-weight:700}.dot{width:7px;height:7px;background:var(--blue);border-radius:50%}.float{animation:float 4.8s ease-in-out infinite}.float.delay{animation-delay:-2.1s}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}.spark{position:absolute;width:11px;height:11px;background:#72b7ff;border-radius:3px;transform:rotate(45deg);opacity:.7}.s1{right:9%;top:15%}.s2{left:3%;bottom:20%;width:7px;height:7px;background:#b7d9fc}.browser-mock{max-width:500px;margin:auto;transform:rotate(-1.2deg)}
+    .dual{display:grid;grid-template-columns:1fr 48px 1fr;align-items:stretch;gap:10px}.feature{padding:23px 20px;border-radius:20px;border:2px solid var(--line);background:#fff;box-shadow:0 4px 0 #dfe7ef;transition:transform .2s,border-color .2s,box-shadow .2s}.feature:hover{transform:translateY(-6px);border-color:var(--blue-ring);box-shadow:0 6px 0 var(--blue-ring),0 15px 30px #247bc419}.feature .icon{display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:var(--blue-soft);color:var(--blue-dk);font-size:25px;margin-bottom:18px}.feature h3{margin:0 0 10px;font-size:21px}.feature p{margin:0;color:var(--muted);font-size:15px;line-height:1.7}.arrow{display:grid;place-items:center;color:var(--blue);font-size:30px}.feature .mini-output{margin-top:17px;background:#f6faff;border:1px solid var(--blue-ring);border-radius:12px;padding:11px;color:var(--blue-dk);font-size:13px;line-height:1.6}
+    .architecture{display:flex;flex-direction:column;gap:10px}.flow-node{padding:14px 16px;border:2px solid var(--line);background:#fff;border-radius:16px;box-shadow:0 3px 0 #dfe7ef}.flow-node b{font-size:16px}.flow-node small{display:block;color:var(--muted);font-size:13px;margin-top:3px;line-height:1.5}.flow-arrow{text-align:center;color:var(--blue);font-size:22px;line-height:1}.gate-node{padding:11px 14px;text-align:center;border:2px solid var(--blue-ring);background:var(--blue-soft);border-radius:15px;color:var(--blue-dk)}.gate-node b{font-size:15px}.gate-node small{display:block;margin-top:3px;color:#526d88;font-size:12px;line-height:1.4}.branch-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.branch{padding:14px;border:2px solid var(--blue-ring);background:#f8fbff;border-radius:16px;box-shadow:0 3px 0 #dfe7ef}.branch b{display:block;color:var(--blue-dk);font-size:15px;margin-bottom:6px}.branch p{margin:0;color:#62758b;font-size:13px;line-height:1.55}.branch small{display:block;margin-top:8px;color:#40566f;font-size:12px;font-weight:700}.rule-box{margin-top:9px;border:1.5px dashed var(--blue-ring);background:#f6faff;border-radius:16px;padding:16px 18px}.rule-box strong{display:block;color:var(--blue-dk);font-size:15px;margin-bottom:6px}.rule-box p{margin:0;font-size:14px;color:#62758b;line-height:1.7}.logic{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}.logic div{border-radius:14px;background:#f8fafc;padding:13px}.logic b{display:block;font-size:14px;margin-bottom:5px}.logic span{color:var(--muted);font-size:13px;line-height:1.55}
+    .validation-shot{display:block;width:min(100%,310px);max-height:calc(100dvh - 160px);height:auto;object-fit:contain;object-position:center top;margin:auto;border:2px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 5px 0 #dfe7ef}.checks{display:grid;gap:9px;margin-top:18px}.check{display:flex;align-items:center;gap:10px;font-size:14px;color:#586b80}.check i{display:grid;place-items:center;width:21px;height:21px;border-radius:50%;font-style:normal;background:var(--blue-soft);color:var(--blue-dk);font-weight:700;flex:0 0 21px}.review{margin-top:18px;padding:15px 16px;border-radius:15px;background:#f6faff;border:1.5px solid var(--blue-ring);font-size:14px;line-height:1.7;color:#586b80}.review b{color:var(--blue-dk)}.validation-review{max-width:520px;margin:14px auto 0}.review-pair{margin-top:8px;padding-top:8px;border-top:1px solid var(--blue-ring);font-size:13px;line-height:1.5}.review-pair strong{color:var(--blue-dk)}
+    .demo-layout{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:18px}.demo-card{padding:19px}.demo-step{display:flex;align-items:center;gap:11px;margin:10px 0 15px}.demo-step b{font-size:16px}.demo-copy{border-radius:13px;background:#f8fafc;border:1.5px solid #e5ebf2;padding:13px;font-size:13px;line-height:1.7;color:#66778c}.demo-url{display:block;color:var(--blue-dk);font-size:12px;line-height:1.5;margin-top:5px;overflow-wrap:anywhere}.copy-actions{display:grid;gap:8px;margin-top:12px}.copy-button{width:100%;border:0;border-radius:999px;background:var(--blue);color:white;padding:9px 18px;font:700 15px PyeojinGothic,system-ui,sans-serif;box-shadow:0 4px 0 var(--blue-sh);cursor:pointer}.copy-button:hover{background:var(--blue-hi);transform:translateY(-1px)}.copy-status{min-height:18px;margin:7px 0 0;color:var(--blue-dk);font-size:12px}.demo-screen{border:2px solid var(--line);background:#fff;border-radius:20px;padding:18px;box-shadow:0 5px 0 #dfe7ef;transform:rotate(1deg)}.demo-screen h3{font-size:18px;margin:5px 0 13px}.demo-screen .result-line{font-size:14px;line-height:1.8;background:#f6faff;border:1px solid var(--blue-ring);padding:13px;border-radius:13px}.demo-screen .hashtags{margin-top:11px;color:var(--blue-dk);font-size:12px;line-height:1.7}.capture-panel{padding:0;background:transparent;border:0;box-shadow:none}.capture-panel:hover{border-color:transparent;box-shadow:none}.capture-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0}.capture-card{margin:0;min-width:0}.capture-fullshot{display:block;width:100%;height:auto;object-fit:contain;object-position:center top;border:1.5px solid var(--line);border-radius:13px;background:#fff;box-shadow:0 4px 0 #dfe7ef}.capture-card figcaption{margin-top:8px;text-align:center;color:#53667d;font-size:13px;line-height:1.35}.capture-card figcaption b{display:block;color:var(--blue-dk);font-size:12px;margin-bottom:2px}.capture-note{margin:14px 0 0;text-align:center;color:var(--muted);font-size:13px;line-height:1.4}.slide[aria-label="문제 정의"]{grid-template-columns:1.7fr 1fr;padding-top:22px;padding-bottom:22px}.phone-shot{display:block;width:min(100%,430px);height:auto;max-height:calc(100dvh - 120px);object-fit:contain;margin:auto;border:2px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 5px 0 #dfe7ef}.problem-list{display:grid;gap:9px;margin-top:14px}.problem-item{padding:10px 13px;border-left:4px solid var(--blue);border-radius:0 13px 13px 0;background:#fff;box-shadow:0 2px 0 #dfe7ef}.problem-item b{display:block;color:var(--blue-dk);font-size:14px;margin-bottom:4px}.problem-item p{margin:0;color:#53667d;font-size:14px;line-height:1.45}.problem-summary{margin:0 0 3px;color:#53667d;font-size:18px;line-height:1.4;font-weight:700}.need-card{margin-top:12px;padding:12px 14px;border:1.5px solid var(--blue-ring);border-radius:14px;background:var(--blue-soft);color:var(--blue-dk);font-size:15px;line-height:1.5;font-weight:700}.need-card strong{display:block;font-size:12px;letter-spacing:.04em;margin-bottom:3px}
+    .controls{display:flex;align-items:center;justify-content:center;gap:20px;background:rgba(255,255,255,.9);border-top:1px solid #e4ecf4;backdrop-filter:blur(12px);z-index:5}.nav{width:40px;height:40px;border:2px solid var(--line);border-radius:50%;background:#fff;box-shadow:0 3px 0 var(--line);font-size:19px;font-weight:700;cursor:pointer;transition:.15s}.nav:hover{background:var(--blue-soft);border-color:var(--blue-ring);color:var(--blue-dk);transform:translateY(-2px)}.nav:active{transform:translateY(2px);box-shadow:0 0 0}.dots{display:flex;gap:9px;align-items:center}.dots button{width:9px;height:9px;padding:0;border:0;border-radius:99px;background:#d6e0eb;cursor:pointer;transition:width .2s,background .2s}.dots button.active{width:27px;background:var(--blue)}.counter{position:absolute;right:clamp(20px,5vw,70px);font-size:14px;color:#8292a5;font-weight:700}
+    @media(max-width:800px){.slide{grid-template-columns:1fr;align-content:center;gap:22px;padding:30px 25px 58px}.copy h1{font-size:clamp(39px,calc(10vw + 2px),61px)}.copy h1.app-name{font-size:clamp(46px,7vw,62px)}.copy h2{font-size:clamp(30px,8vw,47px)}.lead{font-size:17px}.visual{max-width:600px;width:100%;margin:auto}.browser-mock{max-width:440px}.panel{padding:18px}.slide:not(.active){pointer-events:none}.slide:before{width:100vw;height:100vw;right:-45vw;top:-45vw}.slide-index{bottom:13px}.deck{grid-template-rows:1fr 60px}.counter{right:18px}.controls{gap:16px}.chart-wrap{height:170px}.feature{padding:16px 13px}.feature h3{font-size:17px}.feature p{font-size:13px}.feature .mini-output{font-size:12px;padding:8px}.dual{grid-template-columns:1fr 24px 1fr;gap:6px}.architecture{gap:7px}.flow-node,.branch{padding:10px}.flow-node b,.branch b{font-size:13px}.flow-node small,.branch p{font-size:11px}.branch small{font-size:10px}.capture-grid{gap:8px}.capture-panel{padding:0}.capture-card figcaption{font-size:12px}.capture-note{font-size:12px}.rule-box{padding:12px}.demo-layout{gap:10px}.demo-card{padding:13px}.demo-screen{padding:13px}.problem-list{gap:7px;margin-top:12px}.problem-item{padding:9px 12px}.problem-item p{font-size:13px}}
+    @media(max-width:460px){.slide{padding:22px 20px 47px;gap:17px}.copy h1{font-size:39px;margin-bottom:12px}.copy h1.app-name{font-size:clamp(28px,8.5vw,38px)}.copy h2{font-size:31px;margin-bottom:11px}.kicker{margin:12px 0;font-size:13px}.lead{font-size:15px;line-height:1.6}.panel{padding:14px}.browserbar{padding-bottom:11px}.mock-input{padding:10px;font-size:13px}.pill{padding:6px 8px}.feature{padding:13px 10px}.feature .icon{width:35px;height:35px;margin-bottom:11px}.feature h3{font-size:15px}.feature p{font-size:12px}.feature .mini-output{font-size:11px}.arrow{font-size:21px}.flow-node,.branch{padding:9px}.flow-node b,.branch b{font-size:12px}.flow-node small,.branch p{font-size:10px}.branch small{font-size:9px}.capture-grid{gap:5px;margin-top:10px}.capture-panel{padding:0}.capture-card figcaption{font-size:10px}.capture-card figcaption b{font-size:11px}.capture-note{font-size:10px;margin-top:10px}.rule-box strong,.logic b{font-size:12px}.rule-box p,.logic span{font-size:11px}.problem-summary{font-size:15px}.problem-item{padding:8px 10px}.problem-item b{font-size:12px}.problem-item p{font-size:12px}.need-card{margin-top:8px;padding:9px 11px;font-size:13px}.need-card strong{font-size:11px}.validation{gap:6px;grid-template-columns:.75fr 1.25fr}.metric strong{font-size:50px}.metric span{font-size:12px}.chart-wrap{height:135px}.check{font-size:11px;gap:6px}.check i{width:16px;height:16px;flex-basis:16px}.review{font-size:12px;padding:10px}.demo-layout{grid-template-columns:1fr 1fr;gap:8px}.demo-step{gap:7px;margin:8px 0}.demo-step b{font-size:12px}.demo-copy,.demo-screen .result-line{font-size:10px;padding:8px}.demo-screen h3{font-size:13px;margin:4px 0 8px}.demo-screen .hashtags{font-size:9px}.copy-button{font-size:15px;padding:9px 18px}.demo-url{font-size:10px}.controls{gap:12px}.nav{width:36px;height:36px}.slide-index{font-size:11px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <main class="deck" aria-label="캡션 자동 생성기 발표 자료">
+    <section class="slides">
+      <article class="slide active" aria-label="문제 정의">
+        <div class="copy">
+          <div class="eyebrow">Caption Maker</div>
+          <h1 class="app-name">캡션 자동 생성기</h1>
+          <div class="kicker">문제 정의</div>
+          <p class="problem-summary">콘텐츠 제작에 더해지는 캡션 작성 부담</p>
+          <div class="problem-list">
+            <div class="problem-item"><b>대상 사용자</b><p>유튜브, 인스타그램 등 SNS에 동영상과 카드뉴스를 꾸준히 만드는 크리에이터</p></div>
+            <div class="problem-item"><b>문제 1: 제작 시간</b><p>영상과 카드뉴스를 만든 뒤에도 캡션을 따로 작성</p></div>
+            <div class="problem-item"><b>문제 2: 플랫폼별 재작성</b><p>같은 콘텐츠도 올리는 플랫폼의 분위기에 맞춰 캡션을 다시 작성</p></div>
+          </div>
+          <div class="need-card"><strong>필요한 이유</strong>캡션 작성 시간은 줄이고, 콘텐츠 제작에 더 집중할 수 있는 도구</div>
+        </div>
+        <div class="visual" data-tilt><span class="spark s1"></span><span class="spark s2"></span>
+          <img class="phone-shot" src="assets/step-01-input.png" alt="캡션 자동 생성기 게시글 원문 입력 화면">
+        </div>
+      </article>
+      <article class="slide" aria-label="해결 방식">
+        <div class="copy"><div class="eyebrow">SOLUTION</div><div class="kicker">해결 방식</div><h2>분량과 문체에 맞춘<br>캡션 자동 생성</h2><p class="lead">게시물 원문 입력 → 분량과 문체 선택 → 캡션 본문, 링크, 해시태그 생성</p></div>
+        <div class="visual" data-tilt><div class="panel capture-panel">
+          <img class="capture-fullshot" src="assets/step-02-style.png" alt="분량과 문체를 선택하고 캡션을 만드는 화면">
+        </div></div>
+      </article>
+      <article class="slide" aria-label="시스템 구조">
+        <div class="copy"><div class="eyebrow">HOW IT WORKS</div><div class="kicker">시스템 구조</div><h2>글 세 줄 요약에서<br>캡션 자동 생성기로</h2><p class="lead">원문을 먼저 게시글인지 판별하고, 게시글이면 캡션과 보조 정보를 만듭니다.</p>
+          <div class="rule-box"><strong>핵심 시스템 프롬프트</strong><p>원문 전체의 핵심과 사실 보존 / 분량과 6가지 문체 규칙을 독립 적용 / 없는 정보와 링크는 만들지 않음</p></div>
+          <div class="logic"><div><b>문체 프롬프트 6종</b><span>커뮤니티형은 편한 반말, 쇼츠형은 핵심 카피, 감성형은 분위기, 브랜드형은 가치 전달, 공식계정형은 객관적 안내, 초간결형은 핵심 명사구</span></div><div><b>분량 프롬프트 3종</b><span>한 문장, 간결, 상세 기준으로 길이와 정보량을 조절</span></div></div>
+          </div>
+        <div class="visual" data-tilt><div class="panel architecture">
+          <div class="flow-node"><b>사용자 입력</b><small>게시글 원문 + 분량 + 문체</small></div><div class="flow-arrow">↓</div>
+          <div class="gate-node"><b>게시글 여부 사전 판별</b><small>게시글은 계속 진행 / 알람·레시피 요청은 생성 전 안내</small></div><div class="flow-arrow">↓</div>
+          <div class="branch-grid">
+            <div class="branch"><b>기능 1: 캡션 본문</b><p>원문과 선택 규칙을 전달</p><small>feature_1 → solar.py의 chat</small></div>
+            <div class="branch"><b>기능 2: 해시태그</b><p>원문 링크는 Python이 추출</p><small>feature_2 → solar.py의 chat</small></div>
+          </div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-node"><b>앱에서 결과 조립</b><small>본문 + 입력 링크 + 해시태그 → 문단 정리 → 편집하고 복사</small></div>
+        </div></div>
+      </article>
+      <article class="slide" aria-label="4장 검증">
+        <div class="copy"><div class="eyebrow">VALIDATION</div><div class="kicker">검증</div><h2>게시글 아닌 요청은<br>생성 전에 차단</h2><p class="lead">알람 설정이나 레시피 요청은 캡션으로 바꾸지 않고 안내 문구를 표시합니다.</p>
+          <div class="checks"><div class="check"><i>✓</i>짧은 원문 길이에 맞춰 캡션을 생성합니다.</div><div class="check"><i>✓</i>링크는 한 번, 해시태그는 13개 생성했습니다.</div><div class="check"><i>✓</i>빈 입력에서는 Solar를 호출하지 않습니다.</div><div class="check"><i>✓</i>게시물 외 요청에는 안내 문구를 표시합니다.</div></div>
+
+          </div>
+        <div class="visual" data-tilt><div class="panel capture-panel"><div class="browserbar"><i></i><i></i><i></i><span>게시글 외 입력 안내</span></div><img class="validation-shot" src="assets/step-04-empty-guidance.png" alt="캡션 생성 결과 화면에 안내 문구가 표시된 상태"><div class="review validation-review"><b>AI 코드 리뷰로 고친 점</b><div class="review-pair"><strong>지적</strong> Solar 응답이 비었거나 본문이 누락되면 안내가 불명확<br><strong>수정</strong> 응답 구조와 본문을 확인해 실패 안내로 연결</div><div class="review-pair"><strong>지적</strong> 제목이 없으면 <code>example.com</code> 주소가 제목으로 보임<br><strong>수정</strong> 페이지 이름을 알 수 없으면 <code>웹페이지</code>로 표시</div></div></div></div>
+      </article>
+      <article class="slide" aria-label="시연">
+        <div class="copy"><div class="eyebrow">LIVE DEMO</div><div class="kicker">시연</div><h2>영화 리뷰 캡션<br>생성 시연</h2><p class="lead">배포 앱 열기 → 시연 원문 복사 → 앱에 붙여넣기 → 결과 편집 후 복사</p></div>
+        <div class="visual" data-tilt><div class="demo-layout">
+          <div class="panel demo-card"><div class="field-label">배포 앱</div><a class="demo-url" href="https://sesac-miniapp-caption.streamlit.app/" target="_blank" rel="noopener">https://sesac-miniapp-caption.streamlit.app/</a><div class="demo-step"><div><b>원문을 복사해 배포 앱에 붙여넣기</b></div></div><div class="copy-actions"><button class="copy-button" data-copy="witch">마녀왕국 원문 복사</button><button class="copy-button" data-copy="liar">라이어 원문 복사</button></div><p class="copy-status" id="copyStatus" aria-live="polite"></p><div class="demo-copy">앱에서 분량과 문체를 선택한 뒤 결과를 확인하고 수정하거나 복사합니다.</div></div>
+          <div class="demo-screen"><div class="browserbar"><i></i><i></i><i></i><span>캡션 자동 생성기</span></div><div style="padding-top:12px"><div class="badge"><i class="dot"></i>시연 예시</div><h3>영화 리뷰 캡션</h3><div class="result-line">마녀들의 세계 '헥스'에서<br>시작되는 빌리의 모험. 🪄<br><br>화려한 판타지 속에 담긴<br>모녀의 이해와 성장 이야기.<div class="hashtags">#헥스 #마녀왕국 #디즈니애니메이션</div></div><div class="cta" style="margin-top:11px;padding:9px">직접 편집하고 복사</div></div></div>
+        </div></div>
+      </article>
+    </section>
+    <nav class="controls" aria-label="슬라이드 탐색"><button class="nav" id="prev" aria-label="이전 슬라이드">←</button><div class="dots" id="dots"></div><button class="nav" id="next" aria-label="다음 슬라이드">→</button><div class="counter" id="counter">01 / 05</div></nav>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script>
+    const slides=[...document.querySelectorAll('.slide')], dots=document.getElementById('dots'), counter=document.getElementById('counter');let current=0;
+    slides.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',`${i+1}장으로 이동`);b.addEventListener('click',()=>go(i));dots.append(b)});
+    function go(i){current=(i+slides.length)%slides.length;slides.forEach((s,n)=>{s.classList.toggle('active',n===current);s.setAttribute('aria-hidden',n!==current)});[...dots.children].forEach((d,n)=>{d.classList.toggle('active',n===current);d.setAttribute('aria-current',n===current?'step':'false')});counter.textContent=`${String(current+1).padStart(2,'0')} / 05`}
+    document.getElementById('prev').addEventListener('click',()=>go(current-1));document.getElementById('next').addEventListener('click',()=>go(current+1));window.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(current+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(current-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(4)});
+    document.querySelectorAll('[data-tilt]').forEach(el=>{el.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.setProperty('--ry',`${x*3.5}deg`);el.style.setProperty('--rx',`${-y*3.5}deg`);el.style.setProperty('--lift','-2px')});el.addEventListener('pointerleave',()=>{el.style.setProperty('--ry','0deg');el.style.setProperty('--rx','0deg');el.style.setProperty('--lift','0px')})});
+    const demoOriginals={
+      witch:`# 영화 <헥스: 마녀왕국> 후기｜마녀들의 세계에서 발견한 특별한 이야기 🪄
+
+마녀가 등장하는 디즈니 애니메이션이라니, 어떤 신비로운 이야기가 펼쳐질지 궁금했던 작품이다.
+
+영화는 남들과 조금 다른 소녀 빌리가 자신에게 숨겨진 마법의 능력을 발견하면서 시작된다.
+
+늘 자신을 통제하려는 엄마 앨리스가 답답했던 빌리는 우연히 마법의 힘을 깨우고, 지금껏 알지 못했던 마녀들의 세계 '헥스'에 발을 들이게 된다.
+
+무엇이든 가능할 것 같은 신비로운 마법 세계와 개성 넘치는 캐릭터들이 등장하면서 초반부터 시선을 사로잡는다.
+
+특히 헥스라는 세계의 독특한 분위기와 마법을 활용한 연출이 인상적이었다. 디즈니 특유의 화려하고 생동감 넘치는 영상미도 빼놓을 수 없다.
+
+처음에는 빌리가 자신의 능력을 발견하고 새로운 세계를 탐험하는 모험담이라고 생각했는데, 이야기가 진행될수록 엄마와 딸의 관계가 중심에 있다는 점이 흥미로웠다.
+
+빌리는 자신을 이해하지 못하는 엄마가 답답하고, 앨리스 역시 딸을 보호하려는 마음 때문에 쉽게 진실을 이야기하지 못한다.
+
+서로를 위한다고 생각하면서도 정작 상대방의 마음은 제대로 알지 못하는 모습이 현실의 부모와 자녀 관계를 떠올리게 했다.
+
+여기에 헥스의 권력을 둘러싼 갈등과 빌리의 정체성에 관한 비밀까지 더해져 단순한 마법 모험 이상의 이야기를 만들어 낸다.
+
+개인적으로 가장 좋았던 부분은 빌리가 다른 사람의 기대에 맞춰 살아가는 것이 아니라 자신이 어떤 사람인지 알아가고, 스스로 선택하는 과정을 보여준다는 점이었다.
+
+물론 이야기의 전개가 조금 빠르게 느껴지는 부분도 있고, 갈등이 해결되는 과정이 다소 아쉽게 다가오기도 했다.
+
+그럼에도 마녀라는 소재를 디즈니만의 방식으로 풀어낸 점과 모녀의 감정선을 함께 담아낸 점은 충분히 매력적이었다.
+
+화려한 마법과 판타지 세계를 즐기면서도 가족의 사랑과 서로를 이해하는 과정에 대해 생각해 볼 수 있었던 작품이다.
+
+가볍게 즐길 수 있는 판타지 애니메이션을 찾고 있다면 추천하고 싶다. 특히 디즈니 특유의 따뜻한 분위기와 마법 이야기를 좋아한다면 재미있게 감상할 수 있을 것 같다.
+
+예고편: https://share.google/l8M2cZBCXqAY9XngD`,
+      liar:`# 드라마 라이어 후기｜누구의 말이 진실일까?
+
+최근 몰입해서 본 드라마는 MBC의 심리 스릴러 〈라이어〉다.
+
+처음에는 단순한 범죄 수사물이라고 생각했는데, 막상 보기 시작하니 예상보다 훨씬 복잡하고 긴장감 넘치는 작품이었다.
+
+이야기는 심장외과 전문의 민준호(유연석)와 사서교사 강지선(서현진)의 특별한 첫 데이트 이후 벌어지는 사건에서 시작된다.
+
+문제는 두 사람이 같은 밤을 전혀 다르게 기억하고 있다는 것.
+
+한 사람은 분명한 피해를 주장하고, 다른 한 사람은 자신의 결백을 이야기한다. 과연 누구의 말이 진실일까?
+
+이 드라마의 가장 큰 매력은 시청자조차 쉽게 어느 한쪽의 편을 들 수 없게 만든다는 점이다.
+
+인물들의 표정과 말투, 사소한 행동 하나까지 의심하게 되고 장면마다 숨겨진 의미가 있는 것은 아닌지 생각하게 된다.
+
+특히 유연석은 기존에 보여줬던 다정하고 부드러운 이미지와는 다른 모습을 보여주며 극의 긴장감을 끌어올린다.
+
+서현진 역시 혼란과 두려움, 분노가 뒤섞인 강지선의 감정을 섬세하게 표현해 몰입도를 높인다.
+
+여기에 사건을 수사하는 이화영(옥자연)을 비롯한 주변 인물들의 관계까지 얽히면서 이야기는 점점 더 복잡해진다.
+
+한 가지 사건을 중심으로 인물들의 서로 다른 입장과 숨겨진 사정이 드러나는 과정이 상당히 흥미롭다.
+
+무엇보다 단순히 범인이 누구인지 추리하는 것을 넘어, 기억과 진술 중 무엇을 믿어야 하는지 끊임없이 질문하게 만든다는 점이 인상적이었다.
+
+전개가 빠르게 흘러가면서도 다음 회차에 대한 궁금증을 유발하고, 예상하지 못한 사건들이 이어져 쉽게 시선을 뗄 수 없었다.
+
+심리 스릴러나 반전이 있는 범죄 드라마를 좋아한다면 충분히 재미있게 볼 만한 작품이다.
+
+다 보고 나면 제목인 '라이어'가 누구를 가리키는지 다시 생각하게 되는 드라마. 개인적으로 긴장감 있는 전개와 배우들의 연기만으로도 추천하고 싶은 작품.`
+    };
+    document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener('click',async()=>{
+      const text=demoOriginals[button.dataset.copy],status=document.getElementById('copyStatus');
+      try{await navigator.clipboard.writeText(text)}catch{
+        const helper=document.createElement('textarea');helper.value=text;helper.style.position='fixed';helper.style.opacity='0';document.body.append(helper);helper.select();document.execCommand('copy');helper.remove();
+      }
+      status.textContent=`${button.textContent.replace(' 복사','')} 복사 완료`;
+    }));
+    go(0);
+  </script>
+</body>
+</html>
