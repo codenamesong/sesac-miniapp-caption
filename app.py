@@ -343,7 +343,7 @@ def run_feature(feature, *inputs):
 load_dotenv(".env", override=True)  # 화면을 다시 그릴 때마다 .env 를 다시 읽습니다
 
 # 바꿀 자리: 화면 글(탭 제목, 제목, 설명, 입력 칸 이름, 버튼 글자, 안내 문장)
-st.set_page_config(page_title="인스타그램 캡션 만들기", layout="wide")
+st.set_page_config(page_title="캡션 자동 생성기", layout="wide")
 st.markdown(
     """
     <style>
