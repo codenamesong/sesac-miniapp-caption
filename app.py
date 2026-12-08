@@ -117,7 +117,7 @@ def complete_one_sentence(sentence, style=None):
     if re.search(r"(?:입니다|습니다|합니다|됩니다|예요|이에요|해요|했어요|한다|된다|했다|다|요|죠|네|임|임다|더라|거야|거예요|거든|잖아|했어|했지|였어|있어|없어|같아|좋아|재밌어|어|아|함|이야|야)$", sentence):
         return sentence + "."
 
-    if style == "초간결형":
+    if style == "명사형":
         return sentence
 
     # 완결 어미가 없더라도 의미를 바꾸는 종결 표현을 임의로 덧붙이지 않습니다.
@@ -189,7 +189,7 @@ SYSTEM_PROMPT = """너는 다양한 SNS와 콘텐츠에 어울리는 캡션을 �
 문체에 맞는 문장 구조와 어휘를 선택하고, 문장 간 흐름을 자연스럽게 잇는다. 단순한 정보 나열보다 핵심 메시지가 분명한 구성을 우선한다. 인스타그램 모바일에서 읽기 쉽도록 의미 단위로 줄바꿈한다. 한 문장 안의 줄바꿈은 자연스러운 멈춤 지점에서 필요할 때만 사용한다. 본문, 링크, 해시태그는 구분한다.
 
 [이모지와 링크]
-이모지는 문체와 콘텐츠의 성격에 맞을 때만 자연스럽게 사용한다. 문장마다 반복하지 않는다. 공식계정형과 초간결형에는 이모지를 쓰지 않는다. URL은 캡션 본문에 넣지 않는다. 입력된 링크와 제목은 앱에서 별도 형식으로 붙이므로 새 링크, 제목, 링크 소개 문구를 만들지 않는다.
+이모지는 문체와 콘텐츠의 성격에 맞을 때만 자연스럽게 사용한다. 문장마다 반복하지 않는다. 공식계정형과 명사형에는 이모지를 쓰지 않는다. URL은 캡션 본문에 넣지 않는다. 입력된 링크와 제목은 앱에서 별도 형식으로 붙이므로 새 링크, 제목, 링크 소개 문구를 만들지 않는다.
 
 [출력과 최종 점검]
 입력 분류 결과가 게시글 원문이 아니라 AI에게 작업 수행이나 정보 답변을 요구하는 요청이면 캡션을 만들지 말고 "캡션을 만들 게시글 텍스트를 입력해 주세요."라고만 답한다. 레시피·알람·설명·추천 요청 등 주제와 관계없이 직접 요청은 게시글로 바꾸지 않는다. 캡션 본문만 출력하고 분석, 설명, 인사말은 덧붙이지 않는다. 출력 전에 원문의 핵심과 사실이 유지되었는지, 분량과 문체가 각자 적용되었는지, 문장 흐름과 이모지 사용이 적절한지 내부적으로 확인한다. 해시태그는 앱의 별도 기능이 생성하므로 본문에는 출력하지 않는다."""
@@ -227,7 +227,7 @@ def feature_1(text, length, style):
         return NON_POST_MESSAGE
 
     length_rules = {
-        "한 문장형": "캡션 본문을 하나의 완결된 메시지로 작성한다. 초간결형이 아니면 서술어와 자연스러운 종결 어미를 갖춘 한 문장으로 끝내고, 말줄임표(…, ...)나 미완성 연결 표현을 쓰지 않는다. 초간결형은 선택한 문체를 유지해 핵심 명사구로 마무리하며 불필요한 '입니다', '다' 같은 종결 어미를 덧붙이지 않는다. 예를 들어 '서로를 이해해 가는 이야기가…'처럼 미완성으로 남기지 말고, 초간결형에서는 '빌리와 앨리스의 이해와 성장'처럼 핵심 명사구로 정리한다. 고정된 최대 어절 수는 두지 않으며, 원문 어절 수를 넘지 않는 범위에서 핵심 메시지가 자연스럽게 완결되도록 작성한다. 원문이 짧으면 원문 어절 수 이하로 작성하고, 최소 어절 수를 채우려고 불필요한 표현을 덧붙이지 않는다. 한 문단을 유지하고, 쉼표 같은 자연스러운 멈춤 지점에서 줄바꿈이 읽기 편할 때만 한 번 바꾼다. 적절한 지점이 없으면 줄을 바꾸지 않는다. 빈 줄은 넣지 않는다.",
+        "한 문장형": "캡션 본문을 하나의 완결된 메시지로 작성한다. 명사형이 아니면 서술어와 자연스러운 종결 어미를 갖춘 한 문장으로 끝내고, 말줄임표(…, ...)나 미완성 연결 표현을 쓰지 않는다. 명사형은 선택한 문체를 유지해 핵심 명사구로 마무리하며 불필요한 '입니다', '다' 같은 종결 어미를 덧붙이지 않는다. 예를 들어 '서로를 이해해 가는 이야기가…'처럼 미완성으로 남기지 말고, 명사형에서는 '빌리와 앨리스의 이해와 성장'처럼 핵심 명사구로 정리한다. 고정된 최대 어절 수는 두지 않으며, 원문 어절 수를 넘지 않는 범위에서 핵심 메시지가 자연스럽게 완결되도록 작성한다. 원문이 짧으면 원문 어절 수 이하로 작성하고, 최소 어절 수를 채우려고 불필요한 표현을 덧붙이지 않는다. 한 문단을 유지하고, 쉼표 같은 자연스러운 멈춤 지점에서 줄바꿈이 읽기 편할 때만 한 번 바꾼다. 적절한 지점이 없으면 줄을 바꾸지 않는다. 빈 줄은 넣지 않는다.",
         "간결형": "캡션 본문을 2~3문장으로 작성한다. 1~2개의 짧은 문단으로 묶고, 생각이나 주제가 바뀌어 읽기 쉬워지는 곳에서만 문단 사이에 빈 줄을 둔다. 문장마다 줄을 바꾸지 않는다.",
         "상세형": "캡션 본문을 7~10문장으로 작성한다. 의미가 이어지는 2~3문장씩 문단을 나누고 문단 사이에 빈 줄을 둔다. 소제목, 목록, 이모지는 도움이 될 때만 선택적으로 쓴다.",
     }
@@ -237,7 +237,7 @@ def feature_1(text, length, style):
         "인스타그램 감성형": "콘텐츠에 담긴 분위기와 감정, 경험을 부드럽고 감각적으로 전달한다. 장면이나 상황이 떠오르는 섬세한 묘사와 자연스러운 감성 표현을 사용하고, 따뜻함·설렘·여유·추억 등의 정서는 원문에 근거할 때만 담는다. 정보보다 경험과 느낌을 중심으로 쓰되 핵심 정보는 유지한다. 지나치게 시적이거나 추상적인 문장, 수식어와 감탄사의 남용, 근거 없는 감정·개인 경험 창작을 피한다. 어울리는 이모지는 소량만 사용한다.",
         "인스타그램 브랜드형": "브랜드의 관점에서 제품, 서비스, 콘텐츠의 가치와 특징, 차별점을 세련되고 매력적으로 전달한다. 정돈되고 신뢰감 있는 존댓말로 브랜드 정체성이 자연스럽게 드러나게 쓴다. 구체적인 특징과 사용자가 얻을 경험을 중심에 두고, 행동 유도는 자연스러울 때만 활용한다. 근거 없는 최고·최초·완벽 같은 과장, 구매 압박, 상투적인 광고, 원문에 없는 장점과 브랜드 가치를 만들지 않는다.",
         "공식계정형": "기관·기업·브랜드의 공식 계정이나 채널에 어울리게 객관적이고 정확한 정보를 명확하고 정돈된 존댓말로 전달한다. 공지, 안내, 정보 소개, 행사 소개, 활동 보고 등 목적에 맞게 구성하되 지나치게 딱딱한 행정 문체는 피한다. 정확한 명칭·수치·날짜와 사실관계를 유지하고, 주관적 감상과 과장을 최소화한다. 모든 문장을 같은 안내 문구로 시작하거나 불필요한 행정 용어를 쓰지 않는다. 본문에는 이모지를 쓰지 않는다.",
-        "초간결형": "원문에서 핵심 주제와 꼭 필요한 정보만 남겨 짧고 자연스러운 명사구 중심으로 쓴다. '입니다', '합니다', '다' 같은 불필요한 종결 어미, 도입 문구, 수식어, 반복 감상, 부연 설명은 생략한다. 예를 들어 '빌리와 앨리스가 마법으로 마주하는 모녀의 성장'처럼 핵심만 담고, '...과정을 담습니다' 같은 설명형 문장으로 늘이지 않는다. 쉼표로 키워드만 나열하거나 의미가 끊길 만큼 축약하지 않는다. 선택된 분량이 요구하는 정보량은 유지하면서 초간결형의 짧은 명사구 표현을 지킨다. 이모지와 해시태그는 본문에 만들지 않는다.",
+        "명사형": "원문에서 핵심 주제와 꼭 필요한 정보만 남겨 짧고 자연스러운 명사구 중심으로 쓴다. '입니다', '합니다', '다' 같은 불필요한 종결 어미, 도입 문구, 수식어, 반복 감상, 부연 설명은 생략한다. 예를 들어 '빌리와 앨리스가 마법으로 마주하는 모녀의 성장'처럼 핵심만 담고, '...과정을 담습니다' 같은 설명형 문장으로 늘이지 않는다. 쉼표로 키워드만 나열하거나 의미가 끊길 만큼 축약하지 않는다. 선택된 분량이 요구하는 정보량은 유지하면서 명사형의 짧은 명사구 표현을 지킨다. 이모지와 해시태그는 본문에 만들지 않는다.",
     }
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
@@ -963,7 +963,7 @@ styles = [
     "인스타그램 감성형",
     "인스타그램 브랜드형",
     "공식계정형",
-    "초간결형",
+    "명사형",
 ]
 style_help = {
     "커뮤니티형": "온라인 커뮤니티처럼 편한 반말과 솔직한 반응을 담습니다.",
@@ -971,7 +971,7 @@ style_help = {
     "인스타그램 감성형": "일상의 분위기와 감상을 부드럽고 따뜻하게 표현합니다.",
     "인스타그램 브랜드형": "브랜드의 매력을 세련되고 친근한 존댓말로 소개합니다.",
     "공식계정형": "정확하고 객관적인 정보를 격식 있는 존댓말로 안내합니다.",
-    "초간결형": "핵심 정보만 짧은 명사구로 정리하고 불필요한 종결 어미를 덜어냅니다.",
+    "명사형": "핵심 정보만 짧은 명사구로 정리하고 불필요한 종결 어미를 덜어냅니다.",
 }
 
 if "flow_step" not in st.session_state:
@@ -994,8 +994,9 @@ legacy_style_labels = {
     "친근하고 편하게": "인스타그램 감성형",
     "단정한 격식체": "공식계정형",
     "공손하고 단정하게": "공식계정형",
-    "명사형 정리체": "초간결형",
-    "핵심만 짧게": "초간결형",
+    "명사형 정리체": "명사형",
+    "핵심만 짧게": "명사형",
+    "초간결형": "명사형",
     "재치 있는 반말체": "커뮤니티형",
 }
 st.session_state.chosen_length = legacy_length_labels.get(
@@ -1073,23 +1074,30 @@ def make_caption(text, length, style):
     if not answer:
         return None
 
+    if answer.strip() == NON_POST_MESSAGE:
+        return {
+            "text": NON_POST_MESSAGE,
+            "signature": (text, length, style),
+            "length": length,
+            "style": style,
+        }
+
     formatted_answer = format_caption(answer, length, len(text.split()), style)
-    if answer.strip() != NON_POST_MESSAGE:
-        formatted_answer = re.sub(r"\[[^\]]*\]\(https?://[^)\s]+\)", "", formatted_answer)
-        formatted_answer = URL_TOKEN.sub("", formatted_answer)
-        formatted_answer = re.sub(r"\(\s*\)", "", formatted_answer)
-        formatted_answer = re.sub(r"[ \t]+([,.;!?])", r"\1", formatted_answer)
-        formatted_answer = re.sub(r"\n{3,}", "\n\n", formatted_answer).strip()
-        supplements = run_feature(feature_2, text)
-        if supplements:
-            existing_tags = HASHTAG_SUFFIX.search(formatted_answer)
-            if existing_tags:
-                formatted_answer = formatted_answer[:existing_tags.start()].rstrip()
-            caption_blocks = [formatted_answer]
-            if supplements["links"]:
-                caption_blocks.append("\n\n".join(supplements["links"]))
-            caption_blocks.append(" ".join(supplements["hashtags"]))
-            formatted_answer = "\n\n".join(caption_blocks)
+    formatted_answer = re.sub(r"\[[^\]]*\]\(https?://[^)\s]+\)", "", formatted_answer)
+    formatted_answer = URL_TOKEN.sub("", formatted_answer)
+    formatted_answer = re.sub(r"\(\s*\)", "", formatted_answer)
+    formatted_answer = re.sub(r"[ \t]+([,.;!?])", r"\1", formatted_answer)
+    formatted_answer = re.sub(r"\n{3,}", "\n\n", formatted_answer).strip()
+    supplements = run_feature(feature_2, text)
+    if supplements:
+        existing_tags = HASHTAG_SUFFIX.search(formatted_answer)
+        if existing_tags:
+            formatted_answer = formatted_answer[:existing_tags.start()].rstrip()
+        caption_blocks = [formatted_answer]
+        if supplements["links"]:
+            caption_blocks.append("\n\n".join(supplements["links"]))
+        caption_blocks.append(" ".join(supplements["hashtags"]))
+        formatted_answer = "\n\n".join(caption_blocks)
 
     return {
         "text": formatted_answer,
