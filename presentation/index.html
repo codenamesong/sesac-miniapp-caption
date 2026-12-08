@@ -32,7 +32,6 @@
           <div class="eyebrow">Caption Maker</div>
           <h1 class="app-name">캡션 자동 생성기</h1>
           <div class="kicker">문제 정의</div>
-          <p class="problem-summary">콘텐츠 제작에 더해지는 캡션 작성 부담</p>
           <div class="problem-list">
             <div class="problem-item problem-one-line"><b>대상 사용자</b><p>SNS에 동영상과 카드뉴스를 꾸준히 올리는 크리에이터</p></div>
             <div class="problem-item problem-one-line"><b>문제 1</b><p>콘텐츠를 만든 뒤 캡션 작성까지 추가 시간 부담</p></div>
@@ -69,7 +68,7 @@
           <div class="rule-box"><strong>공통 프롬프트</strong><p>원문의 핵심과 사실은 유지하고, 없는 내용은 만들지 않음</p></div>
           <div class="logic"><div><b>분량 지침</b><span>길이와 정보량을 조절<br>한 문장, 간결, 상세</span></div><div><b>문체 지침</b><span>어조와 표현을 조절<br>커뮤니티, 쇼츠, 감성, 브랜드, 공식계정, 초간결</span></div></div>
         </div>
-        <div class="visual" data-tilt><div class="panel architecture">
+        <div class="visual" data-tilt><div class="architecture-heading" style="margin:0 0 10px 4px;color:var(--blue-dk);font-size:20px;font-weight:700;line-height:1.25">시스템 구조</div><div class="panel architecture">
           <div class="architecture-card"><div class="architecture-top"><span class="architecture-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.75h7l4 4v12.5h-11z"/><path d="M13.5 3.75v4h4M9.5 12h5M9.5 15.5h5"/></svg></span><b>01</b></div><h3>원문 입력</h3><p>게시글과 분량, 문체 선택</p></div>
           <div class="architecture-card"><div class="architecture-top"><span class="architecture-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.25c0 4.15-2.8 7.25-7 9.25-4.2-2-7-5.1-7-9.25V6z"/><path d="m8.7 11.9 2.15 2.15 4.45-4.6"/></svg></span><b>02</b></div><h3>게시글 확인</h3><p>요청형 입력은 안내 후 중단</p></div>
           <div class="architecture-card"><div class="architecture-top"><span class="architecture-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span><b>03</b></div><h3>캡션 생성</h3><p>공통 지침과 선택 기준 반영</p></div>
@@ -89,7 +88,7 @@
       <article class="slide" aria-label="시연">
         <div class="copy"><div class="eyebrow">LIVE DEMO</div><div class="kicker">시연</div><h2>시연</h2><p class="lead">1. 영화 리뷰 캡션 자동 생성<br>2. 주제와 다른 입력 시 결과 확인</p></div>
         <div class="visual" data-tilt><div class="demo-layout">
-          <div class="panel demo-card"><div class="field-label">배포 앱</div><a class="demo-url" href="https://sesac-miniapp-caption.streamlit.app/" target="_blank" rel="noopener">https://sesac-miniapp-caption.streamlit.app/</a><div class="demo-step"><div><b>원문을 복사해 배포 앱에 붙여넣기</b></div></div><div class="copy-actions"><button class="copy-button" data-copy="witch">마녀왕국 원문 복사</button><button class="copy-button" data-copy="liar">라이어 원문 복사</button></div><p class="copy-status" id="copyStatus" aria-live="polite"></p><div class="demo-copy">앱에서 분량과 문체를 선택한 뒤 결과를 확인하고 수정하거나 복사합니다.</div></div>
+          <div class="panel demo-card"><div class="field-label">배포 앱</div><a class="demo-url" href="https://sesac-miniapp-caption.streamlit.app/" target="_blank" rel="noopener">https://sesac-miniapp-caption.streamlit.app/</a><div class="demo-step"><div><b>원문을 복사해 배포 앱에 붙여넣기</b></div></div><div class="copy-actions"><button class="copy-button" data-copy="witch">마녀왕국 원문 복사</button><button class="copy-button" data-copy="liar">라이어 원문 복사</button><button class="copy-button" data-copy="frozen">겨울왕국 소설 리뷰 원문 복사</button></div><p class="copy-status" id="copyStatus" aria-live="polite"></p><div class="demo-copy">앱에서 분량과 문체를 선택한 뒤 결과를 확인하고 수정하거나 복사합니다.</div></div>
           <div class="demo-screen"><div class="browserbar"><i></i><i></i><i></i><span>캡션 자동 생성기</span></div><div style="padding-top:12px"><div class="badge"><i class="dot"></i>시연 예시</div><h3>영화 리뷰 캡션</h3><div class="result-line">마녀들의 세계 '헥스'에서<br>시작되는 빌리의 모험. 🪄<br><br>화려한 판타지 속에 담긴<br>모녀의 이해와 성장 이야기.<div class="hashtags">#헥스 #마녀왕국 #디즈니애니메이션</div></div><div class="cta" style="margin-top:11px;padding:9px">직접 편집하고 복사</div></div></div>
         </div></div>
       </article>
@@ -165,7 +164,26 @@
 
 심리 스릴러나 반전이 있는 범죄 드라마를 좋아한다면 충분히 재미있게 볼 만한 작품이다.
 
-다 보고 나면 제목인 '라이어'가 누구를 가리키는지 다시 생각하게 되는 드라마. 개인적으로 긴장감 있는 전개와 배우들의 연기만으로도 추천하고 싶은 작품.`
+다 보고 나면 제목인 '라이어'가 누구를 가리키는지 다시 생각하게 되는 드라마. 개인적으로 긴장감 있는 전개와 배우들의 연기만으로도 추천하고 싶은 작품.`,
+      frozen:`겨울왕국 1편과 2편을 이어주는
+디즈니 공식 소설
+겨울왕국 2: 그림자의 숲
+Frozen 2: Forest of Shadows
+by Kamilla Benko
+https://product.kyobobook.co.kr/detail/S000003165632
+
+줄거리 소개
+겨울왕국(2013)으로부터 3년 후,
+아렌델의 여왕 엘사는 여전히 바쁜 일정을 소화하고 있다.
+안나의 도움 없이도 엘사는 혼자서 잘 해내고 있는 듯하다.
+안나는 곧 있을 엘사의 유럽 대륙 순방 여행에 함께 하고 싶지만, 쉽게 말을 꺼내지 못한다.
+그런데 갑자기 원인 모를 병이 아렌델을 덮쳐 엘사의 순방 일정이 연기된다.
+안나는 이번 기회에 문제를 해결해서 언니에게 믿음을 얻으려고 노력한다.
+하지만 일은 뜻대로 풀리지 않고 점점 더 걷잡을 수 없이 심각해지는데···.
+
+스토리도 탄탄하고
+엘사와 안나가 어렸을 때 장면이 나오는데 이두나가 딸들한테 이야기 들려주는 그 과거 분위기가 너무 좋음
+겨울왕국1과 겨울왕국2의 중간 이야기를 알 수 있어서 너무 좋았다 추천!`
     };
     document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener('click',async()=>{
       const text=demoOriginals[button.dataset.copy],status=document.getElementById('copyStatus');
