@@ -34,16 +34,18 @@ def split_sentences(text):
 
 
 def split_one_sentence(sentence, max_words):
+    sentence = sentence.strip()
     words = sentence.split()
     if len(words) > max_words:
-        shortened = " ".join(words[:max_words])
-        shortened = re.sub(r"[,，:：;；—–.!?。！？…\"'”’」』】)]+$", "", shortened)
-        return shortened + "…"
-    if len(words) < 10:
+        sentence = " ".join(words[:max_words])
+        sentence = re.sub(r"[,，:：;；—–.!?。！？…\"'”’」』】)]+$", "", sentence)
+    sentence = complete_one_sentence(sentence)
+    if len(sentence.split()) < 10:
         return sentence
 
     # 쉼표나 콜론 등 자연스러운 멈춤 지점이 문장 중간에 있으면 우선 사용합니다.
     candidates = []
+    words = sentence.split()
     for match in re.finditer(r"[,，:：;；—–]", sentence):
         word_count = len(sentence[:match.end()].split())
         if 4 <= word_count <= 10:
@@ -54,6 +56,23 @@ def split_one_sentence(sentence, max_words):
 
     # 자연스러운 멈춤 지점이 없으면 한 문장으로 둡니다.
     return sentence
+
+
+def complete_one_sentence(sentence):
+    sentence = re.sub(r"\s*(?:…+|\.{2,})\s*", " ", sentence).strip()
+    if not sentence:
+        return ""
+
+    if re.search(r"[.!?。！？][\"'”’」』】)]*$", sentence):
+        return sentence
+
+    if re.search(r"(?:에서|으로|은|는|이|가|을|를|에|의|과|와|로|도)$", sentence):
+        sentence = re.sub(r"(?:에서|으로|은|는|이|가|을|를|에|의|과|와|로|도)$", "", sentence).rstrip()
+        sentence += "입니다"
+    elif not re.search(r"(?:입니다|합니다|됩니다|예요|이에요|해요|했어요|한다|된다|했다|다|요|죠|네|임|임다)$", sentence):
+        sentence += "입니다"
+
+    return sentence + "."
 
 
 def format_caption(answer, length, source_word_count):
@@ -119,7 +138,7 @@ KEY_HELP = "로컬: .env 설정, 배포: Streamlit Secrets 확인"
 # 바꿀 자리: 기능 함수 두 자리. 기능 1 은 캡션 생성입니다. 기능 2 는 같은 모양으로 이 아래에 만듭니다
 def feature_1(text, length, style):
     length_rules = {
-        "한 문장형": "캡션 본문을 한 문장으로 작성한다. 최대 15어절이며 입력 원문의 어절 수를 넘기지 않는다. 원문이 10어절보다 짧으면 원문 어절 수 이하로 작성하고, 최소 어절 수를 채우려고 불필요한 표현을 덧붙이지 않는다. 한 문단을 유지하고, 쉼표 같은 자연스러운 멈춤 지점에서 줄바꿈이 읽기 편할 때만 한 번 바꾼다. 적절한 지점이 없으면 줄을 바꾸지 않는다. 빈 줄은 넣지 않는다.",
+        "한 문장형": "캡션 본문을 서술어와 종결 어미를 갖춘 완결된 한 문장으로 작성한다. 반드시 마침표, 물음표, 느낌표 중 하나로 문장을 끝내며 말줄임표(…, ...)나 미완성 연결 표현, 명사구로 끝내지 않는다. 예를 들어 '서로를 이해해 가는 이야기가…'처럼 미완성으로 남기지 말고 '서로를 이해해 가는 이야기입니다.'처럼 끝맺는다. 최대 15어절이며 입력 원문의 어절 수를 넘기지 않는다. 원문이 10어절보다 짧으면 원문 어절 수 이하로 작성하고, 최소 어절 수를 채우려고 불필요한 표현을 덧붙이지 않는다. 한 문단을 유지하고, 쉼표 같은 자연스러운 멈춤 지점에서 줄바꿈이 읽기 편할 때만 한 번 바꾼다. 적절한 지점이 없으면 줄을 바꾸지 않는다. 빈 줄은 넣지 않는다.",
         "간결형": "캡션 본문을 2~3문장으로 작성한다. 1~2개의 짧은 문단으로 묶고, 생각이나 주제가 바뀌어 읽기 쉬워지는 곳에서만 문단 사이에 빈 줄을 둔다. 문장마다 줄을 바꾸지 않는다.",
         "상세형": "캡션 본문을 7~10문장으로 작성한다. 의미가 이어지는 2~3문장씩 문단을 나누고 문단 사이에 빈 줄을 둔다. 소제목, 목록, 이모지는 도움이 될 때만 선택적으로 쓴다.",
     }
