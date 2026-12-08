@@ -225,3 +225,11 @@ Codex 가 파일을 바꿀 때마다 아래 표에 한 줄씩 더합니다(AGENT
 | 2026-12-08 | 1장 문제 정의 문구 명료화 | `presentation/index.html` | 콘텐츠 제작 후 캡션 작성 부담과 플랫폼별 재작성 문제를 바로 이해할 수 있게 표현 수정 |
 | 2026-12-08 | 4장 입력과 생성 안내 화면 나란히 배치 | `presentation/index.html`, `presentation/assets/step-04-offtopic-input.png`, `presentation/assets/step-04-offtopic-result.png` | 주제와 다른 입력 화면과 안내 결과 화면을 한 줄 두 열로 배치 |
 | 2026-12-08 | 제목 없는 링크 표시와 1장 목업 복원 | `app.py`, `requirements.md`, `test_app.py`, `presentation/index.html` | 제목을 알 수 없는 URL은 제목 없이 표시하고, 제목이 확인되는 링크만 제목 줄을 붙이며 1장 이미지는 HTML 캡션 목업으로 대체 |
+| 2026-12-08 | 발표 1~4장 문구와 목업 재구성 | `presentation/index.html` | 문제를 한 줄로 정리하고 캡션 정의 추가, 해결 방식과 입력·거절 결과를 HTML 목업으로 표현, 시스템 흐름과 프롬프트 설명을 간결하게 재배치 |
+| 2026-12-08 | 5장 시연 항목으로 안내 변경 | `presentation/index.html` | 시연 제목을 간단히 하고 영화 리뷰 자동 생성과 주제 외 입력 결과 확인을 안내 |
+| 2026-12-08 | 1장 캡션 정의 표기 수정 | `presentation/index.html` | 캡션 정의를 `※캡션:` 형식으로 표시 |
+| 2026-12-08 | 발표 문단 글자 크기 확대 | `presentation/index.html` | 문단 텍스트 크기를 데스크톱과 모바일에서 각각 2px 키움 |
+| 2026-12-08 | 1장 대상 사용자 한 줄 및 3장 구조도 재배치 | `presentation/index.html` | 대상 사용자 문구를 한 줄로 정리하고 3장 흐름을 아이콘이 있는 2행 2열 카드로 변경 |
+| 2026-12-08 | 2장 해결 방식 제목 수정 | `presentation/index.html` | 제목을 `분량과 문체를 선택해 자동 생성`으로 변경 |
+| 2026-12-08 | 4장 체크 목록과 AI 코드 리뷰 글자 확대 | `presentation/index.html` | 체크 항목과 AI 코드 리뷰 제목·내용의 글자 크기를 데스크톱과 모바일에서 각각 4px 확대 |
+| 2026-12-08 | 4장 검증 안내 문구 수정 | `presentation/index.html` | 알람·레시피 예시를 주제와 다른 요청 전반을 가리키는 문구로 변경 |
