@@ -138,7 +138,7 @@ def format_caption(answer, length, source_word_count, style=None):
         return answer
 
     if length == "한 문장형":
-        body = split_one_sentence(text, min(15, source_word_count), style)
+        body = split_one_sentence(text, source_word_count, style)
     elif length == "간결형":
         if len(sentences) >= 3:
             body = sentences[0] + "\n\n" + " ".join(sentences[1:])
@@ -227,7 +227,7 @@ def feature_1(text, length, style):
         return NON_POST_MESSAGE
 
     length_rules = {
-        "한 문장형": "캡션 본문을 하나의 완결된 메시지로 작성한다. 초간결형이 아니면 서술어와 자연스러운 종결 어미를 갖춘 한 문장으로 끝내고, 말줄임표(…, ...)나 미완성 연결 표현을 쓰지 않는다. 초간결형은 선택한 문체를 유지해 핵심 명사구로 마무리하며 불필요한 '입니다', '다' 같은 종결 어미를 덧붙이지 않는다. 예를 들어 '서로를 이해해 가는 이야기가…'처럼 미완성으로 남기지 말고, 초간결형에서는 '빌리와 앨리스의 이해와 성장'처럼 핵심 명사구로 정리한다. 최대 15어절이며 입력 원문의 어절 수를 넘기지 않는다. 원문이 10어절보다 짧으면 원문 어절 수 이하로 작성하고, 최소 어절 수를 채우려고 불필요한 표현을 덧붙이지 않는다. 한 문단을 유지하고, 쉼표 같은 자연스러운 멈춤 지점에서 줄바꿈이 읽기 편할 때만 한 번 바꾼다. 적절한 지점이 없으면 줄을 바꾸지 않는다. 빈 줄은 넣지 않는다.",
+        "한 문장형": "캡션 본문을 하나의 완결된 메시지로 작성한다. 초간결형이 아니면 서술어와 자연스러운 종결 어미를 갖춘 한 문장으로 끝내고, 말줄임표(…, ...)나 미완성 연결 표현을 쓰지 않는다. 초간결형은 선택한 문체를 유지해 핵심 명사구로 마무리하며 불필요한 '입니다', '다' 같은 종결 어미를 덧붙이지 않는다. 예를 들어 '서로를 이해해 가는 이야기가…'처럼 미완성으로 남기지 말고, 초간결형에서는 '빌리와 앨리스의 이해와 성장'처럼 핵심 명사구로 정리한다. 고정된 최대 어절 수는 두지 않으며, 원문 어절 수를 넘지 않는 범위에서 핵심 메시지가 자연스럽게 완결되도록 작성한다. 원문이 짧으면 원문 어절 수 이하로 작성하고, 최소 어절 수를 채우려고 불필요한 표현을 덧붙이지 않는다. 한 문단을 유지하고, 쉼표 같은 자연스러운 멈춤 지점에서 줄바꿈이 읽기 편할 때만 한 번 바꾼다. 적절한 지점이 없으면 줄을 바꾸지 않는다. 빈 줄은 넣지 않는다.",
         "간결형": "캡션 본문을 2~3문장으로 작성한다. 1~2개의 짧은 문단으로 묶고, 생각이나 주제가 바뀌어 읽기 쉬워지는 곳에서만 문단 사이에 빈 줄을 둔다. 문장마다 줄을 바꾸지 않는다.",
         "상세형": "캡션 본문을 7~10문장으로 작성한다. 의미가 이어지는 2~3문장씩 문단을 나누고 문단 사이에 빈 줄을 둔다. 소제목, 목록, 이모지는 도움이 될 때만 선택적으로 쓴다.",
     }
@@ -261,7 +261,7 @@ def feature_1(text, length, style):
         raise ValueError("Solar 응답에 캡션이 없습니다")
     content = restore_repeated_title_prefixes(content.strip(), text)
     if length == "한 문장형":
-        max_words = min(15, len(text.split()))
+        max_words = len(text.split())
         for _ in range(2):
             if not needs_one_sentence_repair(content, max_words, style):
                 break
