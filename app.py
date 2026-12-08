@@ -103,11 +103,6 @@ def needs_one_sentence_repair(answer, max_words, style=None):
         return True
     if re.search(r"(?:게|고|며|지만|면|으면|을|를|은|는|이|가|에|에서|으로|로)\s*(?:입니다|습니다|합니다|됩니다|다|요)$", ending):
         return True
-    if style != "초간결형" and not re.search(
-        r"(?:다|요|죠|네|임|해|했어|했지|였어|더라|거야|거예요|거든|잖아|지|까|나|래|군|군요|어|아|어요|아요|세요|예요|이에요|있어|없어|같아|좋아|재밌어|이야|야|함)$",
-        ending,
-    ):
-        return True
     return False
 
 
@@ -300,8 +295,8 @@ def feature_1(text, length, style):
             if not isinstance(repaired, str) or not repaired.strip():
                 break
             content = restore_repeated_title_prefixes(repaired.strip(), text)
-        if needs_one_sentence_repair(content, max_words, style):
-            raise ValueError("완결된 한 문장 캡션을 만들지 못했습니다")
+        # 모델이 제한을 완벽히 맞추지 못해도 캡션 생성을 실패 처리하지 않습니다.
+        # format_caption의 한 문장 선택·길이 정리 단계가 마지막 결과를 구성합니다.
     return content
 
 

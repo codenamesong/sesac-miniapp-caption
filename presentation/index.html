@@ -56,9 +56,9 @@
         <div class="copy"><div class="eyebrow">SOLUTION</div><div class="kicker">해결 방식</div><h2>분량과 문체를 선택해<br>자동 생성</h2><div class="problem-list solution-list"><div class="problem-item"><b>문제 1 해결</b><p>원문을 입력하면 AI가 캡션을 자동 작성</p></div><div class="problem-item"><b>문제 2 해결</b><p>분량과 문체를 골라 플랫폼에 어울리는 캡션을 생성</p></div></div></div>
         <div class="visual" data-tilt><div class="browser-mock style-mockup"><div class="panel">
           <div class="browserbar"><i></i><i></i><i></i><span>캡션 자동 생성기</span></div>
-          <div class="field-label">분량</div><div class="mock-options"><span class="pill">한 문장으로</span><span class="pill on">간결하게</span><span class="pill">상세하게</span></div>
+          <div class="field-label" style="font-size:16px">분량</div><div class="mock-options"><span class="pill">한 문장으로</span><span class="pill on">간결하게</span><span class="pill">상세하게</span></div>
           <p class="mock-hint">캡션에 담을 내용의 양을 선택</p>
-          <div class="field-label">문체</div><div class="style-grid"><span class="pill">커뮤니티형</span><span class="pill">유튜브 쇼츠형</span><span class="pill on">인스타그램 감성형</span><span class="pill">인스타그램 브랜드형</span><span class="pill">공식계정형</span><span class="pill">초간결형</span></div>
+          <div class="field-label" style="font-size:16px">문체</div><div class="style-grid"><span class="pill">커뮤니티형</span><span class="pill">유튜브 쇼츠형</span><span class="pill on">인스타그램 감성형</span><span class="pill">인스타그램 브랜드형</span><span class="pill">공식계정형</span><span class="pill">초간결형</span></div>
           <p class="mock-hint">플랫폼과 콘텐츠에 어울리는 표현 방식 선택</p>
           <div class="cta mock-cta">✦ 캡션 만들기</div>
         </div></div></div>
@@ -70,19 +70,19 @@
         </div>
         <div class="visual" data-tilt><div class="architecture-heading" style="margin:0 0 10px 4px;color:var(--blue-dk);font-size:20px;font-weight:700;line-height:1.25">시스템 구조</div><div class="panel architecture">
           <div class="architecture-card"><div class="architecture-top"><span class="architecture-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.75h7l4 4v12.5h-11z"/><path d="M13.5 3.75v4h4M9.5 12h5M9.5 15.5h5"/></svg></span><b>01</b></div><h3>원문 입력</h3><p>게시글과 분량, 문체 선택</p></div>
-          <div class="architecture-card"><div class="architecture-top"><span class="architecture-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.25c0 4.15-2.8 7.25-7 9.25-4.2-2-7-5.1-7-9.25V6z"/><path d="m8.7 11.9 2.15 2.15 4.45-4.6"/></svg></span><b>02</b></div><h3>게시글 확인</h3><p>요청형 입력은 안내 후 중단</p></div>
+          <div class="architecture-card"><div class="architecture-top"><span class="architecture-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.25c0 4.15-2.8 7.25-7 9.25-4.2-2-7-5.1-7-9.25V6z"/><path d="m8.7 11.9 2.15 2.15 4.45-4.6"/></svg></span><b>02</b></div><h3>입력 유형 판별</h3><p>게시글 원문과 AI 요청을 구분</p></div>
           <div class="architecture-card"><div class="architecture-top"><span class="architecture-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span><b>03</b></div><h3>캡션 생성</h3><p>공통 지침과 선택 기준 반영</p></div>
           <div class="architecture-card"><div class="architecture-top"><span class="architecture-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 7 17a3.2 3.2 0 0 1-4.5-4.5l4-4A3.2 3.2 0 0 1 11 8"/><path d="m14.5 9.5 2.5-2.5a3.2 3.2 0 0 1 4.5 4.5l-4 4A3.2 3.2 0 0 1 13 16"/><path d="m8.5 15.5 7-7"/></svg></span><b>04</b></div><h3>결과 정리</h3><p>링크와 해시태그를 더해 수정하고 복사</p></div>
         </div></div>
       </article>
       <article class="slide" aria-label="4장 검증">
-        <div class="copy"><div class="eyebrow">VALIDATION</div><div class="kicker">검증</div><h2>게시글 아닌 요청은<br>생성 전에 차단</h2><p class="lead">주제와 다른 요청은 캡션을 생성하지 않고 안내 문구를 표시합니다.</p>
+        <div class="copy"><div class="eyebrow">VALIDATION</div><div class="kicker">검증</div><h2>게시글 아닌 요청은<br>생성 전에 차단</h2><p class="lead">주제와 다른 요청은 캡션을 생성하지 않고 안내 문구를 표시</p>
           <div class="checks"><div class="check"><i>✓</i>짧은 원문 길이에 맞춰 캡션을 생성합니다.</div><div class="check"><i>✓</i>링크는 한 번, 해시태그는 13개 생성했습니다.</div><div class="check"><i>✓</i>빈 입력에서는 Solar를 호출하지 않습니다.</div><div class="check"><i>✓</i>게시물 외 요청에는 안내 문구를 표시합니다.</div></div>
 
           </div>
         <div class="visual" data-tilt><div class="panel capture-panel"><div class="browserbar"><i></i><i></i><i></i><span>게시글 외 입력 안내</span></div><div class="validation-shots mock-shots">
-          <div class="mini-app-shot"><div class="field-label">원문</div><div class="mock-input">카르보나라 레시피를 알려줘</div><div class="cta mini-cta">다음 <span>→</span></div></div>
-          <div class="mini-app-shot"><div class="result-label">캡션 생성 결과</div><div class="mock-result">캡션을 만들 게시글 텍스트를 입력해 주세요.</div></div>
+          <div class="mini-app-shot"><div class="field-label">원문</div><div class="mock-input" style="font-size:16px">카르보나라 레시피를 알려줘</div><div class="cta mini-cta">다음 <span>→</span></div></div>
+          <div class="mini-app-shot"><div class="result-label">캡션 생성 결과</div><div class="mock-result" style="font-size:17px">캡션을 만들 게시글 텍스트를 입력해 주세요.</div></div>
         </div><div class="review validation-review"><b>AI 코드 리뷰로 고친 점</b><div class="review-pair"><strong>예시</strong> Solar가 응답하지 않거나 캡션 본문 없이 반환<br><strong>이전</strong> 원인을 구분하지 못하고 일반 오류 안내<br><strong>수정</strong> 빈 응답과 본문 누락을 확인해 오류 처리 후 재시도 안내</div><div class="review-pair"><strong>예시</strong> 제목 단서 없이 <code>https://example.com/trailer</code> 입력<br><strong>이전</strong> 제목을 <code>example.com</code>으로 표시<br><strong>수정</strong> 제목 없이 <code>👉 https://example.com/trailer</code>만 표시</div></div></div></div>
       </article>
       <article class="slide" aria-label="시연">
